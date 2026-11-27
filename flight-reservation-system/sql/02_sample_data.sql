@@ -1,0 +1,66 @@
+-- =====================================================================
+-- Flight Reservation System | 02_sample_data.sql
+-- Sample data: 10 passengers, 8 routes, 8 flights, 10 schedules, 14 bookings
+-- =====================================================================
+USE flight_reservation;
+
+INSERT INTO passengers VALUES
+(101,'RAHUL SHARMA','rahul@gmail.com','9876543210','GOLD'),
+(102,'AMAN VERMA','aman@gmail.com','9876543211','SILVER'),
+(103,'PRIYA SINGH','priya@gmail.com','9876543212','PLATINUM'),
+(104,'ROHIT KUMAR','rohit@gmail.com','9876543213','GOLD'),
+(105,'NEHA GUPTA','neha@gmail.com','9876543214','SILVER'),
+(106,'ANANYA IYER','ananya@gmail.com','9876543215','PLATINUM'),
+(107,'KARAN MEHTA','karan@gmail.com','9876543216','SILVER'),
+(108,'SNEHA REDDY','sneha@gmail.com','9876543217','GOLD'),
+(109,'VIKRAM RAO','vikram@gmail.com','9876543218','SILVER'),
+(110,'POOJA NAIR','pooja@gmail.com','9876543219','GOLD');
+
+INSERT INTO routes VALUES
+(201,'DELHI','MUMBAI',1150),
+(202,'DELHI','KOLKATA',1300),
+(203,'MUMBAI','BANGALORE',840),
+(204,'DELHI','CHENNAI',1750),
+(205,'KOLKATA','BANGALORE',1560),
+(206,'MUMBAI','HYDERABAD',620),
+(207,'DELHI','JAIPUR',240),
+(208,'CHENNAI','BANGALORE',290);
+
+-- seat_capacity of 4 for flight 306 on purpose: easy to demo the overbooking trigger
+INSERT INTO flights VALUES
+(301,'AI101',201,180),
+(302,'AI202',202,200),
+(303,'6E303',203,160),
+(304,'AI404',204,220),
+(305,'6E505',205,180),
+(306,'6E606',206,4),
+(307,'AI707',207,150),
+(308,'6E808',208,120);
+
+INSERT INTO flight_schedules VALUES
+(401,301,'2026-12-10','08:00:00','10:15:00','SCHEDULED'),
+(402,302,'2026-12-11','09:30:00','12:00:00','SCHEDULED'),
+(403,303,'2026-12-12','14:00:00','15:45:00','SCHEDULED'),
+(404,304,'2026-12-13','06:30:00','09:15:00','SCHEDULED'),
+(405,305,'2026-12-14','17:00:00','19:30:00','SCHEDULED'),
+(406,306,'2026-12-15','11:00:00','12:30:00','SCHEDULED'),
+(407,307,'2026-12-16','07:15:00','08:30:00','DELAYED'),
+(408,308,'2026-12-17','19:45:00','20:50:00','SCHEDULED'),
+(409,301,'2026-12-18','08:00:00','10:15:00','SCHEDULED'),
+(410,302,'2026-12-19','09:30:00','12:00:00','SCHEDULED');
+
+INSERT INTO bookings VALUES
+(501,101,401,'A1','2026-11-07','CONFIRMED'),
+(502,102,401,'A2','2026-11-07','CONFIRMED'),
+(503,103,402,'B1','2026-11-08','CONFIRMED'),
+(504,104,403,'C1','2026-11-08','PENDING'),
+(505,105,404,'D1','2026-11-09','CONFIRMED'),
+(506,106,401,'A3','2026-11-09','CONFIRMED'),
+(507,101,409,'A1','2026-11-10','CONFIRMED'),
+(508,103,404,'D2','2026-11-10','CONFIRMED'),
+(509,107,405,'E1','2026-11-11','CONFIRMED'),
+(510,108,402,'B2','2026-11-11','CANCELLED'),
+(511,109,406,'F1','2026-11-12','CONFIRMED'),
+(512,110,406,'F2','2026-11-12','CONFIRMED'),
+(513,106,406,'F3','2026-11-12','CONFIRMED'),
+(514,101,407,'G1','2026-11-13','CONFIRMED');
